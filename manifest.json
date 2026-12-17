@@ -1,0 +1,44 @@
+{
+  "manifest_version": 3,
+  "name": "SoloAudio — YouTube ligero",
+  "version": "0.3.2",
+  "description": "Solo audio experimental con recuperación limitada, por pestaña. Sin procesos residentes.",
+  "permissions": [
+    "scripting"
+  ],
+  "host_permissions": [
+    "https://www.youtube.com/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "SoloAudio",
+    "default_icon": {
+      "16": "icons/16.png",
+      "32": "icons/32.png",
+      "48": "icons/48.png",
+      "128": "icons/128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/16.png",
+    "32": "icons/32.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.youtube.com/*"
+      ],
+      "js": [
+        "player.js"
+      ],
+      "css": [
+        "lite.css"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN"
+    }
+  ],
+  "minimum_chrome_version": "111"
+}

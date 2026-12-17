@@ -1,0 +1,11 @@
+SoloAudio 0.3.1 — candidato, no publicado.
+Base 0.3.0, SHA-256 497e3eb2a74711773d5538a07dfc44e703f5a49e602cf277f10ffd882f93c6a1.
+El modo compatible reintenta la calidad si la primera petición no se aplica.
+Reutiliza el límite de 8 intentos por estado de vídeo y no mantiene
+sondeo cuando la calidad se confirma. No se añadió permiso ni se cambió
+el mínimo de Chromium (111). Anuncios y pausa no se usan para medir ese cambio.
+42 pruebas de simulación aprobadas. Sin prueba en Brave/YouTube real ni cifras
+de consumo. Si decides validar, descomprime y en Brave carga solo la carpeta
+de este candidato, con otras versiones de SoloAudio desactivadas, en un
+perfil de prueba. No cambies Shields. Compara calidad real, continuidad de audio
+y vuelta a Normal; los vídeos y los anuncios se reproducen de forma ordinaria.

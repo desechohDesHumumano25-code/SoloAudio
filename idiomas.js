@@ -1,0 +1,112 @@
+(function(){
+"use strict";
+const packs={
+  "es": {
+    "heading": "YouTube · Brave · Por pestaña",
+    "language": "Idioma",
+    "import": "Cargar JSON",
+    "checking": "Consultando la pestaña…",
+    "modes": "Modo de reproducción",
+    "audio": "Solo audio experimental",
+    "audioHint": "Intenta quitar el vídeo; si falla, usa Ahorro compatible.",
+    "low": "Ahorro compatible",
+    "lowHint": "Oculta el vídeo y solicita la calidad mínima.",
+    "normal": "Normal",
+    "normalHint": "Sin modificaciones.",
+    "lite": "Ocultar comentarios y sugerencias (opcional)",
+    "apply": "Aplicar y recargar",
+    "retry": "Reintentar y recargar",
+    "same": "Sin cambios",
+    "open": "Abrir YouTube",
+    "foot": "Sin descargas ni servidores externos. Solo audio es experimental. No mide tráfico ni CPU. Cambiar el modo exige recargar; cambiar de idioma no.",
+    "audio-observed": "Audio probable: hay reproducción sin nuevos fotogramas de vídeo. No mide el tráfico.",
+    "audio-unconfirmed": "No se pudo confirmar audio sin vídeo.",
+    "low-active": "Ahorro compatible: el reproductor indica la calidad mínima disponible.",
+    "low-unconfirmed": "Ahorro compatible: calidad mínima aún sin confirmar.",
+    "pending": "Esperando a que empiece la reproducción.",
+    "recovering": "Recuperando la reproducción en Ahorro compatible.",
+    "manual": "Recuperación incompleta. Aplica Ahorro compatible manualmente.",
+    "not-watch": "Abre un vídeo de YouTube.",
+    "ad": "Anuncio: comprobación suspendida.",
+    "reload-required": "El modo guardado aún no se aplicó. Reintenta.",
+    "normalStatus": "YouTube normal, sin optimizaciones.",
+    "live": "Directo",
+    "video": "Se detectó vídeo",
+    "stall": "Inicio bloqueado",
+    "error": "Error de reproducción",
+    "hook": "Opción no disponible",
+    "quality": "Calidad",
+    "paused": "En pausa",
+    "recovery": "Recuperación",
+    "needYoutube": "Abre YouTube para configurar esta pestaña.",
+    "tabUnavailable": "La pestaña no está disponible.",
+    "readFailed": "No se pudo consultar la pestaña.",
+    "stale": "La página cambió. Vuelve a abrir SoloAudio.",
+    "invalidMode": "Modo inválido.",
+    "storage": "YouTube no permite guardar el estado de la pestaña.",
+    "notSaved": "No se guardó el modo.",
+    "applyFailed": "No se pudo aplicar.",
+    "badPack": "El JSON de idioma no es válido.",
+    "loaded": "Idioma cargado."
+  },
+  "en": {
+    "heading": "YouTube · Brave · Per tab",
+    "language": "Language",
+    "import": "Load JSON",
+    "checking": "Checking the tab…",
+    "modes": "Playback mode",
+    "audio": "Experimental audio only",
+    "audioHint": "Attempts to remove video; falls back to Compatible saver if it fails.",
+    "low": "Compatible saver",
+    "lowHint": "Hides the video and requests the lowest quality.",
+    "normal": "Normal",
+    "normalHint": "No changes.",
+    "lite": "Hide comments and recommendations (optional)",
+    "apply": "Apply and reload",
+    "retry": "Retry and reload",
+    "same": "No changes",
+    "open": "Open YouTube",
+    "foot": "No downloads or external servers. Audio-only mode is experimental. It does not measure traffic or CPU. Mode changes require a reload; language changes do not.",
+    "audio-observed": "Likely audio-only playback: playback advances without new video frames. Network traffic is not measured.",
+    "audio-unconfirmed": "Could not confirm audio-only playback.",
+    "low-active": "Compatible saver: the player reports the lowest available quality.",
+    "low-unconfirmed": "Compatible saver: lowest quality not confirmed yet.",
+    "pending": "Waiting for playback to start.",
+    "recovering": "Recovering playback in Compatible saver mode.",
+    "manual": "Recovery incomplete. Apply Compatible saver manually.",
+    "not-watch": "Open a YouTube video.",
+    "ad": "Ad: checking paused.",
+    "reload-required": "The saved mode has not been applied yet. Retry.",
+    "normalStatus": "Normal YouTube playback, without adjustments.",
+    "live": "Live stream",
+    "video": "Video detected",
+    "stall": "Playback unable to start",
+    "error": "Playback error",
+    "hook": "Option unavailable",
+    "quality": "Quality",
+    "paused": "Paused",
+    "recovery": "Recovery",
+    "needYoutube": "Open YouTube to configure this tab.",
+    "tabUnavailable": "The tab is unavailable.",
+    "readFailed": "Could not check the tab.",
+    "stale": "The page changed. Reopen SoloAudio.",
+    "invalidMode": "Invalid mode.",
+    "storage": "YouTube would not allow this tab’s state to be saved.",
+    "notSaved": "The mode was not saved.",
+    "applyFailed": "Could not apply.",
+    "badPack": "The language JSON is invalid.",
+    "loaded": "Language loaded."
+  }
+};
+const known=k=>typeof k==="string" && Object.hasOwn(packs.es,k);
+const validate=obj=>{
+ if(!obj||typeof obj!=="object"||Array.isArray(obj))return null;
+ const keys=Object.keys(obj);
+ if(!keys.length||keys.some(k=>!known(k)||typeof obj[k]!=="string"||!obj[k].trim()||obj[k].length>420||/[\u0000-\u001f]/.test(obj[k])))return null;
+ return Object.fromEntries(keys.map(k=>[k,obj[k]]));
+};
+const phrase=(language,key,custom)=>known(key)?(language==="custom"&&custom&&Object.hasOwn(custom,key)?custom[key]:packs[language==="en"?"en":"es"][key]):"";
+const api={known,validate,phrase,packs};
+if(typeof module==="object"&&module.exports)module.exports=api;
+else globalThis.SoloLang=api;
+})();
