@@ -1,0 +1,44 @@
+PASS default normal: no hook, listeners, timers, CSS state
+PASS normal remains clean when storage denied
+PASS audio hook is nonenumerable and supports ordinary own assignment
+PASS hot getter performs zero storage reads
+PASS audio evidence needs time advance; no steady-state timer
+PASS missing frame counter never confirms audio
+PASS video dimensions trigger one reload; sticky fallback across playlist
+PASS increasing frames alone trigger fallback
+PASS independent tab has normal mode
+PASS existing property is not overwritten
+PASS externally replaced hook is not deleted
+PASS live route avoids hook and reload
+PASS live watch auto-recovers only once
+PASS home to watch SPA and back resets evidence
+PASS stale SPA player data does not trigger video fallback
+PASS ad is not mistaken for failed audio; after ad rechecks
+PASS paused and seeking never cause a recovery
+PASS initial stall has bounded fallback
+PASS temporary wait after verified audio does not reload
+PASS actual error even if paused triggers recovery
+PASS blocked storage does not enter reload loop
+PASS failed reload degrades locally
+PASS quality lower drift: eight attempts maximum per video
+PASS does not invent unsupported 144p quality
+PASS unknown quality list does not issue a request; bounded retries
+PASS quality fallback supports older setter
+PASS late player appearance gets detected
+PASS ad does not force quality
+PASS new video element invalidates old evidence
+PASS normal restores position and pause exactly once
+PASS position restoration deferred through ad
+PASS wrong video or expired position ignored
+PASS immediate DOM readiness keeps computed status
+PASS popup stores mode and playback position without external state
+PASS popup refuses stale navigation
+PASS popup normal clears sticky fallback
+PASS popup does not save ad position
+PASS popup detects saved mode not yet applied
+PASS popup reports applied audio mode
+39 tests passed (simulated media and popup functions).
+
+Validación estática: node --check player.js, popup.js y test.cjs; JSON válido; recursos referenciados presentes. Se comprobará la integridad del ZIP al empaquetar.
+Prueba de integración: Chromium iniciado con la extensión descomprimida; intento de navegación http://localhost:8765/ rechazado con net::ERR_BLOCKED_BY_ADMINISTRATOR. No fue posible verificar la inyección MV3, interfaz real, reproductor de YouTube, reproducción de audio, decodificación, tráfico ni compatibilidad de Brave Shields en esta sesión.
+No son mediciones de CPU, GPU, memoria ni rendimiento real. No se declara una versión estable.

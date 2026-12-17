@@ -1,0 +1,29 @@
+SOLOAUDIO 0.3.0 — Candidato experimental | Brave / Chromium 111+
+================================================================
+
+OBJETIVO
+Escuchar música desde YouTube normal (www.youtube.com), con el reproductor original y el menor consumo posible. No es un descargador. No requiere Node, Python ni ningún programa adicional para instalar o usar.
+
+INSTALACIÓN EN BRAVE (WINDOWS)
+1. Extraé el ZIP a una carpeta permanente.
+2. En brave://extensions desactivá o eliminá las versiones anteriores de SoloAudio; no las uses simultáneamente.
+3. Activá Modo de desarrollador y pulsá Cargar descomprimida.
+4. Elegí la carpeta SoloAudio_v0.3.0 que contiene manifest.json.
+5. Abrí YouTube normal y reproducí música. Fijá la extensión en la barra si querés.
+6. Abrí el icono de SoloAudio. Elegí Solo audio experimental y Aplicar y recargar. El ajuste es por pestaña, no global.
+7. Si querés recuperar la imagen, elegí Normal y Aplicar y recargar. Si el reproductor conserva una preferencia de calidad baja, elegí Automática desde YouTube.
+
+MODOS
+- Normal: predeterminado; no instala el interceptor ni temporizadores de monitoreo. Al volver a normal puede quedar un intento de restaurar posición por hasta 90 s.
+- Solo audio experimental: pide audio mediante una opción interna no documentada del reproductor, audio_only. En reproducción estable no hay sondeo periódico. El estado 'Audio probable' se basa en tiempo de reproducción, dimensiones y fotogramas; no demuestra que no se descarguen bytes de video ni certifica audio audible. Si falla el inicio, aparece video, se detecta un directo o hay error del reproductor, intenta pasar al modo compatible con a lo sumo una recarga automática mientras dure la selección. Permanece en compatible hasta reintento explícito (o cambio de modo). Un directo conocido por su ruta puede entrar en compatible sin recargar.
+- Ahorro compatible: solicita la menor resolución disponible, normalmente 144p si existe, oculta la imagen, pero el video puede seguir descargándose y decodificándose. No hay garantía de ahorro de CPU o RAM; en directos puede convenir Normal si se prioriza CPU. No fuerza una resolución que el reproductor no ofrece.
+- Ocultar comentarios y sugerencias: opcional, desactivado inicialmente. Afecta visibilidad/renderizado, no garantiza descargar menos recursos o liberar RAM. Conserva la interfaz de lista de reproducción nativa.
+
+PRIVACIDAD Y ALCANCE
+MV3, scripting y acceso únicamente a https://www.youtube.com/*. Sin permisos de historial, cookies, descargas, depuración ni acceso a otros dominios. Sin service worker, servidor, telemetría, llamadas de red propias, dependencias ni procesos residentes. Configuración y posición temporal en sessionStorage del sitio; duplicar pestañas puede copiar estado inicialmente. No guarda credenciales ni cambia Shields, anuncios, códecs o bitrate de audio deliberadamente. El hook modifica Object.prototype solamente en documentos con modo experimental seleccionado; puede interferir con código del sitio incluso aunque su propiedad no sea enumerable. Normal vuelve a cargar sin el hook. No se garantiza el comportamiento de YouTube Premium, anuncios, embeds, Shorts, otras variantes regionales, directos ni futuras versiones de YouTube.
+
+RECUPERACIÓN
+Se intenta preservar posición y pausa del mismo video grabado cuando se cambia de modo o recupera un fallo. YouTube controla autoplay, anuncios y reanudación. No se garantiza continuidad perfecta durante una recarga ni restauración exacta de calidad. No se fuerza play. Un fallo de almacenamiento o recarga no dispara un bucle automático. Las pruebas iniciales tienen un número limitado de intentos; los eventos nativos permiten reevaluar después.
+
+VALIDACIÓN
+39 casos simulados superados con Node.js 22; para repetir: node test.cjs (opcional, no necesario para instalación). No se verificó la reproducción real de YouTube ni se midió el consumo propio, porque la política de Chromium del entorno bloqueó navegación local. Revisar PRUEBAS.txt, INVESTIGACION.md y BENCHMARK.md. Esta entrega es candidata experimental, no versión estable certificada. El consumo cero es físicamente imposible; escuchar audio requiere red, CPU y memoria.

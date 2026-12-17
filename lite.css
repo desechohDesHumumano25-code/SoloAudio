@@ -1,0 +1,5 @@
+/* Preserve player controls, ads, PiP/fullscreen access and playlist UI. CSS alone does not stop traffic. */
+html:is([data-sa-mode="audio"],[data-sa-mode="low"]) #movie_player:not(.ad-showing):not(.ad-interrupting):not(:fullscreen) video:not(:picture-in-picture){visibility:hidden!important}
+html:is([data-sa-mode="audio"],[data-sa-mode="low"]) #movie_player:not(.ad-showing):not(.ad-interrupting):not(:fullscreen){background:#101217!important}
+html:is([data-sa-mode="audio"],[data-sa-mode="low"]) #cinematics{display:none!important}
+html[data-sa-lite="on"] ytd-watch-flexy #comments,html[data-sa-lite="on"] ytd-watch-flexy #related{content-visibility:hidden!important}
