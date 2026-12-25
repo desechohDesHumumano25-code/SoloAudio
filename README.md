@@ -17,3 +17,9 @@ An extension for Brave desktop. The panel offers Spanish by default, an ES/EN se
 0.3.1: Sax confirmed that Compatible saver dropped from 720p to 144p in Brave without audible dropouts. Video still streams; resource savings were not measured. 0.3.2 preserves the player code and CSS. The 42 simulated tests and the language-selector tests passed, and Sax confirmed testing this build in Brave without apparent errors. It has not been published in any extension store.
 
 SHA-256 del ZIP / ZIP SHA-256: `cff2bdefb1143cad59ee6b54dd38a891a5a04fb513a7633275a3613ebf7c2d7b`.
+
+## Licencia / License
+
+[PolyForm Noncommercial 1.0.0](LICENSE). Puedes usar, modificar y compartir SoloAudio sin fines comerciales, conservando la línea `Required Notice` que nombra a Sax.
+
+You may use, change and share SoloAudio for noncommercial purposes, keeping the `Required Notice` line that credits Sax.
